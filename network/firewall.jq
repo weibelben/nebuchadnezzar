@@ -1,9 +1,9 @@
 def networks: {lbr0: "Primary", gbr0: "Guest", lbr2: "IoT", lbr3: "Server", lan: "LAN"};
 def iface($type; $value): if $type == "all" then "All" else $value | map(networks[.] // .) | join(", ") end;
 def field($type; $value): if $type == "all" then "All" else $value | gsub(","; ", ") end;
-def row: "| " + (map(tostring) | join(" | ")) + " |";
+def row: "| " + (map(tostring | gsub("\\|"; "\\|")) | join(" | ")) + " |";
 
-["#", "Name", "Enabled", "Action", "IP Version", "Protocol", "In", "Source IP", "Out", "Destination IP", "Destination Port", "Chain"] as $header
+["#", "Name", "Description", "Enabled", "Action", "IP Version", "Protocol", "In", "Source IP", "Out", "Destination IP", "Destination Port", "Chain"] as $header
 | [
     .data.result[]
     | select(.api == "SYNO.Core.Security.Firewall.Rules")
@@ -14,6 +14,7 @@ def row: "| " + (map(tostring) | join(" | ")) + " |";
     | [
         $i + 1,
         .name,
+        ($descriptions[0][.name] // ""),
         .enabled,
         .action,
         .ip_version,

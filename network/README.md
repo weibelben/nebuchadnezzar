@@ -13,14 +13,16 @@ Current model: Synology RT2600ac
 
 ## Firewall Rules
 
-Synology UI provides no native support for exporting firewall rules, so it must be done manually. 
+Synology UI provides no native support for exporting firewall rules, so it must be done manually.
+Descriptions of each rule are only maintained in this repo in a separate JSON file. Update them as necessary.
 
 1. Open the Firewall page (Network Center --> Security --> Firewall) with developer tools open in your browser.
+1. Filter by `entry.cgi`
 1. Search for `SYNO.Core.Security.Firewall`
 1. Open the Response tab and click through the results until you find the request that returned all the firewall rules.
 1. Copy the results into [firewall.json](./firewall.json)
 1. Run the following jq command to reformat the results in .md format
 
 ```shell
-jq -r --arg format md -f firewall.jq firewall.json > firewall.md
+jq -r --arg format md --slurpfile descriptions descriptions.json -f firewall.jq firewall.json > firewall.md
 ```
