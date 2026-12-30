@@ -1,0 +1,468 @@
+{
+    "data": {
+        "has_fail": false,
+        "result": [
+            {
+                "api": "SYNO.Core.Security.Firewall.Rules",
+                "data": {
+                    "default_policy": {
+                        "ipv4_wan_to_lan": "deny",
+                        "ipv4_wan_to_srm": "deny",
+                        "ipv6_wan_to_lan": "deny",
+                        "ipv6_wan_to_srm": "deny"
+                    },
+                    "rules": [
+                        {
+                            "action": "allow",
+                            "chain": "input",
+                            "created_by": "system",
+                            "dst_ip_type": "all",
+                            "dst_ip_value": "",
+                            "dst_port_type": "service",
+                            "dst_port_value": "vpn_plus_webportal,vpn_plus_pptp,vpn_plus_remotedesktop,vpn_plus_sslvpn,vpn_plus_sstp,vpn_plus_openvpn,vpn_plus_ipsec,vpn_plus_l2tp",
+                            "enabled": false,
+                            "in_interface_type": "all",
+                            "in_interface_value": [],
+                            "ip_version": "both_v4_v6",
+                            "logged": false,
+                            "name": "System Rule",
+                            "out_interface_type": "all",
+                            "out_interface_value": [],
+                            "profile": "custom",
+                            "protocol": "both_tcp_udp",
+                            "src_ip_type": "all",
+                            "src_ip_value": "",
+                            "src_port_type": "all",
+                            "src_port_value": "",
+                            "ui_id": 0
+                        },
+                        {
+                            "action": "allow",
+                            "chain": "input",
+                            "created_by": "system",
+                            "dst_ip_type": "all",
+                            "dst_ip_value": "",
+                            "dst_port_type": "service",
+                            "dst_port_value": "vpn_plus_webportal,vpn_plus_pptp,vpn_plus_remotedesktop,vpn_plus_sslvpn,vpn_plus_sstp,vpn_plus_openvpn,vpn_plus_ipsec,vpn_plus_l2tp",
+                            "enabled": false,
+                            "in_interface_type": "all",
+                            "in_interface_value": [],
+                            "ip_version": "both_v4_v6",
+                            "logged": false,
+                            "name": "System Rule",
+                            "out_interface_type": "all",
+                            "out_interface_value": [],
+                            "profile": "custom",
+                            "protocol": "both_tcp_udp",
+                            "src_ip_type": "all",
+                            "src_ip_value": "",
+                            "src_port_type": "all",
+                            "src_port_value": "",
+                            "ui_id": 1
+                        },
+                        {
+                            "action": "allow",
+                            "chain": "both_input_forward",
+                            "created_by": "user",
+                            "dst_ip_type": "all",
+                            "dst_ip_value": "",
+                            "dst_port_type": "all",
+                            "dst_port_value": "",
+                            "enabled": false,
+                            "in_interface_type": "specific",
+                            "in_interface_value": [
+                                "lan"
+                            ],
+                            "ip_version": "v4",
+                            "logged": false,
+                            "name": "compatibility IPv4",
+                            "out_interface_type": "specific",
+                            "out_interface_value": [
+                                "lan"
+                            ],
+                            "profile": "custom",
+                            "protocol": "all",
+                            "src_ip_type": "all",
+                            "src_ip_value": "",
+                            "src_port_type": "all",
+                            "src_port_value": "",
+                            "ui_id": 2
+                        },
+                        {
+                            "action": "allow",
+                            "chain": "both_input_forward",
+                            "created_by": "user",
+                            "dst_ip_type": "all",
+                            "dst_ip_value": "",
+                            "dst_port_type": "all",
+                            "dst_port_value": "",
+                            "enabled": false,
+                            "in_interface_type": "specific",
+                            "in_interface_value": [
+                                "lan"
+                            ],
+                            "ip_version": "v6",
+                            "logged": false,
+                            "name": "compatibility IPv6",
+                            "out_interface_type": "specific",
+                            "out_interface_value": [
+                                "lan"
+                            ],
+                            "profile": "custom",
+                            "protocol": "all",
+                            "src_ip_type": "all",
+                            "src_ip_value": "",
+                            "src_port_type": "all",
+                            "src_port_value": "",
+                            "ui_id": 3
+                        },
+                        {
+                            "action": "deny",
+                            "chain": "both_input_forward",
+                            "created_by": "user",
+                            "dst_ip_type": "all",
+                            "dst_ip_value": "",
+                            "dst_port_type": "all",
+                            "dst_port_value": "",
+                            "enabled": false,
+                            "in_interface_type": "all",
+                            "in_interface_value": [],
+                            "ip_version": "both_v4_v6",
+                            "logged": false,
+                            "name": "Deny Guest Inbound",
+                            "out_interface_type": "specific",
+                            "out_interface_value": [
+                                "gbr0"
+                            ],
+                            "profile": "custom",
+                            "protocol": "both_tcp_udp",
+                            "src_ip_type": "all",
+                            "src_ip_value": "",
+                            "src_port_type": "all",
+                            "src_port_value": "",
+                            "ui_id": 4
+                        },
+                        {
+                            "action": "deny",
+                            "chain": "both_input_forward",
+                            "created_by": "user",
+                            "dst_ip_type": "all",
+                            "dst_ip_value": "",
+                            "dst_port_type": "all",
+                            "dst_port_value": "",
+                            "enabled": false,
+                            "in_interface_type": "all",
+                            "in_interface_value": [],
+                            "ip_version": "both_v4_v6",
+                            "logged": false,
+                            "name": "Deny Primary Inbound",
+                            "out_interface_type": "specific",
+                            "out_interface_value": [
+                                "lbr0"
+                            ],
+                            "profile": "custom",
+                            "protocol": "both_tcp_udp",
+                            "src_ip_type": "all",
+                            "src_ip_value": "",
+                            "src_port_type": "all",
+                            "src_port_value": "",
+                            "ui_id": 5
+                        },
+                        {
+                            "action": "deny",
+                            "chain": "both_input_forward",
+                            "created_by": "user",
+                            "dst_ip_type": "all",
+                            "dst_ip_value": "",
+                            "dst_port_type": "all",
+                            "dst_port_value": "",
+                            "enabled": false,
+                            "in_interface_type": "all",
+                            "in_interface_value": [],
+                            "ip_version": "both_v4_v6",
+                            "logged": false,
+                            "name": "Deny IoT Inbound",
+                            "out_interface_type": "specific",
+                            "out_interface_value": [
+                                "lbr2"
+                            ],
+                            "profile": "custom",
+                            "protocol": "both_tcp_udp",
+                            "src_ip_type": "all",
+                            "src_ip_value": "",
+                            "src_port_type": "all",
+                            "src_port_value": "",
+                            "ui_id": 6
+                        },
+                        {
+                            "action": "allow",
+                            "chain": "forward",
+                            "created_by": "user",
+                            "dst_ip_type": "single",
+                            "dst_ip_value": "192.168.0.236",
+                            "dst_port_type": "all",
+                            "dst_port_value": "",
+                            "enabled": false,
+                            "in_interface_type": "specific",
+                            "in_interface_value": [
+                                "gbr0"
+                            ],
+                            "ip_version": "v4",
+                            "logged": false,
+                            "name": "Guest to HA",
+                            "out_interface_type": "specific",
+                            "out_interface_value": [
+                                "lbr2"
+                            ],
+                            "profile": "custom",
+                            "protocol": "both_tcp_udp",
+                            "src_ip_type": "all",
+                            "src_ip_value": "",
+                            "src_port_type": "all",
+                            "src_port_value": "",
+                            "ui_id": 7
+                        },
+                        {
+                            "action": "allow",
+                            "chain": "both_input_forward",
+                            "created_by": "user",
+                            "dst_ip_type": "all",
+                            "dst_ip_value": "",
+                            "dst_port_type": "all",
+                            "dst_port_value": "",
+                            "enabled": false,
+                            "in_interface_type": "specific",
+                            "in_interface_value": [
+                                "lbr2"
+                            ],
+                            "ip_version": "v4",
+                            "logged": false,
+                            "name": "HA to Guest",
+                            "out_interface_type": "specific",
+                            "out_interface_value": [
+                                "gbr0"
+                            ],
+                            "profile": "custom",
+                            "protocol": "both_tcp_udp",
+                            "src_ip_type": "single",
+                            "src_ip_value": "192.168.0.236",
+                            "src_port_type": "all",
+                            "src_port_value": "",
+                            "ui_id": 8
+                        },
+                        {
+                            "action": "allow",
+                            "chain": "forward",
+                            "created_by": "user",
+                            "dst_ip_type": "single",
+                            "dst_ip_value": "192.168.0.40",
+                            "dst_port_type": "all",
+                            "dst_port_value": "",
+                            "enabled": false,
+                            "in_interface_type": "specific",
+                            "in_interface_value": [
+                                "gbr0"
+                            ],
+                            "ip_version": "v4",
+                            "logged": false,
+                            "name": "Guest to SLZB",
+                            "out_interface_type": "specific",
+                            "out_interface_value": [
+                                "lbr2"
+                            ],
+                            "profile": "custom",
+                            "protocol": "both_tcp_udp",
+                            "src_ip_type": "all",
+                            "src_ip_value": "",
+                            "src_port_type": "all",
+                            "src_port_value": "",
+                            "ui_id": 9
+                        },
+                        {
+                            "action": "allow",
+                            "chain": "both_input_forward",
+                            "created_by": "user",
+                            "dst_ip_type": "all",
+                            "dst_ip_value": "",
+                            "dst_port_type": "all",
+                            "dst_port_value": "",
+                            "enabled": false,
+                            "in_interface_type": "specific",
+                            "in_interface_value": [
+                                "lbr2"
+                            ],
+                            "ip_version": "v4",
+                            "logged": false,
+                            "name": "SLZB to Guest",
+                            "out_interface_type": "specific",
+                            "out_interface_value": [
+                                "gbr0"
+                            ],
+                            "profile": "custom",
+                            "protocol": "both_tcp_udp",
+                            "src_ip_type": "single",
+                            "src_ip_value": "192.168.0.40",
+                            "src_port_type": "all",
+                            "src_port_value": "",
+                            "ui_id": 10
+                        },
+                        {
+                            "action": "allow",
+                            "chain": "forward",
+                            "created_by": "user",
+                            "dst_ip_type": "single",
+                            "dst_ip_value": "192.168.3.243",
+                            "dst_port_type": "all",
+                            "dst_port_value": "",
+                            "enabled": false,
+                            "in_interface_type": "specific",
+                            "in_interface_value": [
+                                "gbr0"
+                            ],
+                            "ip_version": "v4",
+                            "logged": false,
+                            "name": "Guest to Nebuchadnezzar",
+                            "out_interface_type": "specific",
+                            "out_interface_value": [
+                                "lbr3"
+                            ],
+                            "profile": "custom",
+                            "protocol": "both_tcp_udp",
+                            "src_ip_type": "all",
+                            "src_ip_value": "",
+                            "src_port_type": "all",
+                            "src_port_value": "",
+                            "ui_id": 11
+                        },
+                        {
+                            "action": "allow",
+                            "chain": "both_input_forward",
+                            "created_by": "user",
+                            "dst_ip_type": "all",
+                            "dst_ip_value": "",
+                            "dst_port_type": "all",
+                            "dst_port_value": "",
+                            "enabled": false,
+                            "in_interface_type": "specific",
+                            "in_interface_value": [
+                                "lbr3"
+                            ],
+                            "ip_version": "v4",
+                            "logged": false,
+                            "name": "Nebuchadnezzar to Guest",
+                            "out_interface_type": "specific",
+                            "out_interface_value": [
+                                "gbr0"
+                            ],
+                            "profile": "custom",
+                            "protocol": "both_tcp_udp",
+                            "src_ip_type": "single",
+                            "src_ip_value": "192.168.3.243",
+                            "src_port_type": "all",
+                            "src_port_value": "",
+                            "ui_id": 12
+                        },
+                        {
+                            "action": "deny",
+                            "chain": "both_input_forward",
+                            "created_by": "user",
+                            "dst_ip_type": "all",
+                            "dst_ip_value": "",
+                            "dst_port_type": "all",
+                            "dst_port_value": "",
+                            "enabled": false,
+                            "in_interface_type": "all",
+                            "in_interface_value": [],
+                            "ip_version": "both_v4_v6",
+                            "logged": false,
+                            "name": "Deny Nebuchadnezzar Inbound",
+                            "out_interface_type": "specific",
+                            "out_interface_value": [
+                                "lbr3"
+                            ],
+                            "profile": "custom",
+                            "protocol": "both_tcp_udp",
+                            "src_ip_type": "all",
+                            "src_ip_value": "",
+                            "src_port_type": "all",
+                            "src_port_value": "",
+                            "ui_id": 13
+                        }
+                    ]
+                },
+                "method": "get",
+                "success": true,
+                "version": 2
+            },
+            {
+                "api": "SYNO.Core.Security.Firewall.Forward.Rules",
+                "data": {
+                    "rules": [
+                        {
+                            "created_by": "forwardRule",
+                            "dst_ip_type": "single",
+                            "dst_ip_value": "192.168.1.213",
+                            "dst_port_type": "custom",
+                            "dst_port_value": "41641",
+                            "duplicated_rules": 0,
+                            "hit_count": 0,
+                            "ip_version": "v4",
+                            "name": "",
+                            "protocol": "udp",
+                            "src_ip_type": "all",
+                            "src_ip_value": "",
+                            "src_port_type": "all",
+                            "src_port_value": "",
+                            "type": "upnp"
+                        },
+                        {
+                            "created_by": "forwardRule",
+                            "dst_ip_type": "single",
+                            "dst_ip_value": "192.168.1.95",
+                            "dst_port_type": "custom",
+                            "dst_port_value": "41641",
+                            "duplicated_rules": 0,
+                            "hit_count": 0,
+                            "ip_version": "v4",
+                            "name": "",
+                            "protocol": "udp",
+                            "src_ip_type": "all",
+                            "src_ip_value": "",
+                            "src_port_type": "all",
+                            "src_port_value": "",
+                            "type": "upnp"
+                        }
+                    ]
+                },
+                "method": "get",
+                "success": true,
+                "version": 1
+            },
+            {
+                "api": "SYNO.Core.Security.Firewall.Rules.HitCount",
+                "data": [
+                    {
+                        "hit_count": 33657,
+                        "ui_id": 9527
+                    },
+                    {
+                        "hit_count": 0,
+                        "ui_id": 9528
+                    },
+                    {
+                        "hit_count": 139150,
+                        "ui_id": 9529
+                    },
+                    {
+                        "hit_count": 0,
+                        "ui_id": 9530
+                    }
+                ],
+                "method": "get",
+                "success": true,
+                "version": 1
+            }
+        ]
+    },
+    "success": true
+}
