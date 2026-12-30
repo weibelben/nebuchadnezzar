@@ -148,8 +148,8 @@
                             "created_by": "user",
                             "dst_ip_type": "single",
                             "dst_ip_value": "192.168.0.236",
-                            "dst_port_type": "all",
-                            "dst_port_value": "",
+                            "dst_port_type": "custom",
+                            "dst_port_value": "41641",
                             "enabled": true,
                             "in_interface_type": "specific",
                             "in_interface_value": [
@@ -157,13 +157,13 @@
                             ],
                             "ip_version": "v4",
                             "logged": false,
-                            "name": "Guest to HA",
+                            "name": "Guest to HA Tailscale",
                             "out_interface_type": "specific",
                             "out_interface_value": [
                                 "lbr2"
                             ],
                             "profile": "custom",
-                            "protocol": "both_tcp_udp",
+                            "protocol": "udp",
                             "src_ip_type": "all",
                             "src_ip_value": "",
                             "src_port_type": "all",
@@ -172,40 +172,12 @@
                         },
                         {
                             "action": "allow",
-                            "chain": "both_input_forward",
-                            "created_by": "user",
-                            "dst_ip_type": "all",
-                            "dst_ip_value": "",
-                            "dst_port_type": "all",
-                            "dst_port_value": "",
-                            "enabled": true,
-                            "in_interface_type": "specific",
-                            "in_interface_value": [
-                                "lbr2"
-                            ],
-                            "ip_version": "v4",
-                            "logged": false,
-                            "name": "HA to Guest",
-                            "out_interface_type": "specific",
-                            "out_interface_value": [
-                                "gbr0"
-                            ],
-                            "profile": "custom",
-                            "protocol": "both_tcp_udp",
-                            "src_ip_type": "single",
-                            "src_ip_value": "192.168.0.236",
-                            "src_port_type": "all",
-                            "src_port_value": "",
-                            "ui_id": 6
-                        },
-                        {
-                            "action": "allow",
                             "chain": "forward",
                             "created_by": "user",
                             "dst_ip_type": "single",
                             "dst_ip_value": "192.168.0.40",
-                            "dst_port_type": "all",
-                            "dst_port_value": "",
+                            "dst_port_type": "service",
+                            "dst_port_value": "80",
                             "enabled": true,
                             "in_interface_type": "specific",
                             "in_interface_value": [
@@ -219,40 +191,12 @@
                                 "lbr2"
                             ],
                             "profile": "custom",
-                            "protocol": "both_tcp_udp",
+                            "protocol": "tcp",
                             "src_ip_type": "all",
                             "src_ip_value": "",
                             "src_port_type": "all",
                             "src_port_value": "",
-                            "ui_id": 7
-                        },
-                        {
-                            "action": "allow",
-                            "chain": "both_input_forward",
-                            "created_by": "user",
-                            "dst_ip_type": "all",
-                            "dst_ip_value": "",
-                            "dst_port_type": "all",
-                            "dst_port_value": "",
-                            "enabled": true,
-                            "in_interface_type": "specific",
-                            "in_interface_value": [
-                                "lbr2"
-                            ],
-                            "ip_version": "v4",
-                            "logged": false,
-                            "name": "SLZB to Guest",
-                            "out_interface_type": "specific",
-                            "out_interface_value": [
-                                "gbr0"
-                            ],
-                            "profile": "custom",
-                            "protocol": "both_tcp_udp",
-                            "src_ip_type": "single",
-                            "src_ip_value": "192.168.0.40",
-                            "src_port_type": "all",
-                            "src_port_value": "",
-                            "ui_id": 8
+                            "ui_id": 6
                         },
                         {
                             "action": "allow",
@@ -260,8 +204,8 @@
                             "created_by": "user",
                             "dst_ip_type": "single",
                             "dst_ip_value": "192.168.3.243",
-                            "dst_port_type": "all",
-                            "dst_port_value": "",
+                            "dst_port_type": "custom",
+                            "dst_port_value": "41641",
                             "enabled": true,
                             "in_interface_type": "specific",
                             "in_interface_value": [
@@ -269,46 +213,18 @@
                             ],
                             "ip_version": "v4",
                             "logged": false,
-                            "name": "Guest to Nebuchadnezzar",
+                            "name": "Guest to Nebchdnzr Tailscale",
                             "out_interface_type": "specific",
                             "out_interface_value": [
                                 "lbr3"
                             ],
                             "profile": "custom",
-                            "protocol": "both_tcp_udp",
+                            "protocol": "udp",
                             "src_ip_type": "all",
                             "src_ip_value": "",
                             "src_port_type": "all",
                             "src_port_value": "",
-                            "ui_id": 9
-                        },
-                        {
-                            "action": "allow",
-                            "chain": "both_input_forward",
-                            "created_by": "user",
-                            "dst_ip_type": "all",
-                            "dst_ip_value": "",
-                            "dst_port_type": "all",
-                            "dst_port_value": "",
-                            "enabled": true,
-                            "in_interface_type": "specific",
-                            "in_interface_value": [
-                                "lbr3"
-                            ],
-                            "ip_version": "v4",
-                            "logged": false,
-                            "name": "Nebuchadnezzar to Guest",
-                            "out_interface_type": "specific",
-                            "out_interface_value": [
-                                "gbr0"
-                            ],
-                            "profile": "custom",
-                            "protocol": "both_tcp_udp",
-                            "src_ip_type": "single",
-                            "src_ip_value": "192.168.3.243",
-                            "src_port_type": "all",
-                            "src_port_value": "",
-                            "ui_id": 10
+                            "ui_id": 7
                         },
                         {
                             "action": "deny",
@@ -334,7 +250,7 @@
                             "src_ip_value": "",
                             "src_port_type": "all",
                             "src_port_value": "",
-                            "ui_id": 11
+                            "ui_id": 8
                         },
                         {
                             "action": "deny",
@@ -360,7 +276,7 @@
                             "src_ip_value": "",
                             "src_port_type": "all",
                             "src_port_value": "",
-                            "ui_id": 12
+                            "ui_id": 9
                         },
                         {
                             "action": "deny",
@@ -386,7 +302,7 @@
                             "src_ip_value": "",
                             "src_port_type": "all",
                             "src_port_value": "",
-                            "ui_id": 13
+                            "ui_id": 10
                         }
                     ]
                 },
@@ -446,7 +362,7 @@
                         "ui_id": 0
                     },
                     {
-                        "hit_count": 1,
+                        "hit_count": 0,
                         "ui_id": 0
                     },
                     {
@@ -462,7 +378,7 @@
                         "ui_id": 4
                     },
                     {
-                        "hit_count": 154,
+                        "hit_count": 18,
                         "ui_id": 4
                     },
                     {
@@ -495,22 +411,6 @@
                     },
                     {
                         "hit_count": 0,
-                        "ui_id": 5
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 6
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 6
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 6
-                    },
-                    {
-                        "hit_count": 0,
                         "ui_id": 6
                     },
                     {
@@ -518,8 +418,20 @@
                         "ui_id": 7
                     },
                     {
-                        "hit_count": 84,
-                        "ui_id": 7
+                        "hit_count": 0,
+                        "ui_id": 8
+                    },
+                    {
+                        "hit_count": 0,
+                        "ui_id": 8
+                    },
+                    {
+                        "hit_count": 0,
+                        "ui_id": 8
+                    },
+                    {
+                        "hit_count": 0,
+                        "ui_id": 8
                     },
                     {
                         "hit_count": 0,
@@ -547,6 +459,42 @@
                     },
                     {
                         "hit_count": 0,
+                        "ui_id": 9
+                    },
+                    {
+                        "hit_count": 0,
+                        "ui_id": 9
+                    },
+                    {
+                        "hit_count": 0,
+                        "ui_id": 9
+                    },
+                    {
+                        "hit_count": 0,
+                        "ui_id": 9
+                    },
+                    {
+                        "hit_count": 0,
+                        "ui_id": 9
+                    },
+                    {
+                        "hit_count": 0,
+                        "ui_id": 9
+                    },
+                    {
+                        "hit_count": 0,
+                        "ui_id": 10
+                    },
+                    {
+                        "hit_count": 0,
+                        "ui_id": 10
+                    },
+                    {
+                        "hit_count": 0,
+                        "ui_id": 10
+                    },
+                    {
+                        "hit_count": 0,
                         "ui_id": 10
                     },
                     {
@@ -563,102 +511,10 @@
                     },
                     {
                         "hit_count": 0,
-                        "ui_id": 11
+                        "ui_id": 10
                     },
                     {
-                        "hit_count": 0,
-                        "ui_id": 11
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 11
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 11
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 11
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 11
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 11
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 11
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 12
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 12
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 12
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 12
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 12
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 12
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 12
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 12
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 13
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 13
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 13
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 13
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 13
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 13
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 13
-                    },
-                    {
-                        "hit_count": 0,
-                        "ui_id": 13
-                    },
-                    {
-                        "hit_count": 308,
+                        "hit_count": 21,
                         "ui_id": 9527
                     },
                     {
@@ -666,7 +522,7 @@
                         "ui_id": 9528
                     },
                     {
-                        "hit_count": 1491,
+                        "hit_count": 0,
                         "ui_id": 9529
                     },
                     {

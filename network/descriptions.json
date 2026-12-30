@@ -2,14 +2,11 @@
   "System Rule": "Auto-created by SRM: allows VPN Plus services to reach the router from any source",
   "compatibility IPv4": "DISABLED -- Troubleshooting only: allows all IPv4 traffic between local networks, bypassing isolation",
   "compatibility IPv6": "DISABLED -- Troubleshooting only: allows all IPv6 traffic between local networks, bypassing isolation",
-  "Deny Primary Inbound": "Blocks other networks from starting connections to Primary devices",
-  "Guest to HA": "Lets Guest devices reach Home Assistant on the IoT network",
-  "HA to Guest": "Lets Home Assistant reach devices on the Guest network",
-  "Guest to SLZB": "Lets Guest devices reach the SLZB Zigbee coordinator on the IoT network",
-  "SLZB to Guest": "Lets the SLZB Zigbee coordinator reach devices on the Guest network",
-  "Guest to Nebuchadnezzar": "Lets Guest devices reach the Nebuchadnezzar home server",
-  "Nebuchadnezzar to Guest": "Lets Nebuchadnezzar reach devices on the Guest network",
-  "Deny Nebuchadnezzar Inbound": "Blocks all other inbound connections to the Server network; must stay below the Nebuchadnezzar allow",
-  "Deny Guest Inbound": "Blocks all other inbound connections to Guest; must stay below the allows to Guest",
-  "Deny IoT Inbound": "Blocks all other inbound connections to IoT; must stay below the HA and SLZB allows"
+  "Deny Primary Inbound": "Blocks other networks from starting connections to Primary, which is used only to manage the router",
+  "Guest to HA Tailscale": "Allows direct Tailscale connections from Guest to Home Assistant; avoids slower relays",
+  "Guest to Nebchdnzr Tailscale": "Allows direct Tailscale connections from Guest to Nebuchadnezzar; avoids slower relays",
+  "Guest to SLZB": "Lets Guest devices open the SLZB Zigbee coordinator's web page, which isn't on Tailscale",
+  "Deny Nebuchadnezzar Inbound": "Blocks all other TCP/UDP to the Server network; must stay below the Nebuchadnezzar allow",
+  "Deny Guest Inbound": "Blocks other networks from starting TCP/UDP connections to Guest devices",
+  "Deny IoT Inbound": "Blocks all other TCP/UDP to IoT; must stay below the HA and SLZB allows"
 }
