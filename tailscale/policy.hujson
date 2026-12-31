@@ -1,0 +1,44 @@
+// Copy of the tailnet policy. The live version is in the Tailscale admin
+// console under Access controls; saving this file does not change it.
+{
+    "tagOwners": {
+        "tag:ha":     ["autogroup:admin"],
+        "tag:server": ["autogroup:admin"],
+    },
+
+    // Anything not granted here is denied. tag:ha and tag:server are never a
+    // source, so neither can open connections to other tailnet devices.
+    "grants": [
+        // Personal devices can reach the same user's other devices.
+        {"src": ["autogroup:member"], "dst": ["autogroup:self"], "ip": ["*"]},
+
+        // Personal devices can reach Home Assistant, the server and its subnet.
+        {"src": ["autogroup:member"], "dst": ["tag:ha", "tag:server", "192.168.3.0/24"], "ip": ["*"]},
+
+        // Personal devices can use the exit node.
+        {"src": ["autogroup:member"], "dst": ["autogroup:internet"], "ip": ["*"]},
+    ],
+
+    // Tailscale SSH only. Normal SSH to the server is covered by the grants.
+    "ssh": [
+        {
+            "action": "check",
+            "src":    ["autogroup:member"],
+            "dst":    ["autogroup:self"],
+            "users":  ["autogroup:nonroot", "root"],
+        },
+    ],
+
+    // Only Home Assistant can publish to the internet.
+    "nodeAttrs": [
+        {"target": ["tag:ha"], "attr": ["funnel"]},
+    ],
+
+    // The policy won't save if any of these fail.
+    "tests": [
+        // Replaced with real login before pasting into the admin console.
+        {"src": "MY_TAILSCALE_LOGIN", "accept": ["tag:server:22", "tag:ha:8123"]},
+        {"src": "tag:ha",     "deny": ["tag:server:22", "tag:server:2283"]},
+        {"src": "tag:server", "deny": ["tag:ha:22", "tag:ha:8123"]},
+    ],
+}
