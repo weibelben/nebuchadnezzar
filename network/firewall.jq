@@ -55,7 +55,7 @@ def table($header; $rows): ($header, ($header | map("---")), $rows[]) | row;
   else
     "# Firewall",
     "",
-    "Generated from [firewall.json](./firewall.json) by [firewall.jq](./firewall.jq). Do not edit by hand.",
+    "Generated from [firewall.json](./firewall.json) and [descriptions.md](./descriptions.md) by [firewall.jq](./firewall.jq). Do not edit by hand.",
     "",
     "## Rules",
     "",
